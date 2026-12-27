@@ -1,5 +1,5 @@
 import { createRoot, createSignal } from 'solid-js'
-import { isServer } from 'solid-js/web'
+import { isServer } from '@solidjs/web'
 import { describe, expect, it } from 'vitest'
 import { Hello, createHello } from '../src'
 

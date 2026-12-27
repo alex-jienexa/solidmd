@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitest/config'
-import solidPlugin from 'vite-plugin-solid'
+import solidPlugin from '@solidjs/vite-plugin'
 
 export default defineConfig(({ mode }) => {
   // to test in server environment, run with "--mode ssr" or "--mode test:ssr" flag
@@ -8,12 +8,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [
-      solidPlugin({
-        // https://github.com/solidjs/solid-refresh/issues/29
-        hot: false,
-        // For testing SSR we need to do a SSR JSX transform
-        solid: { generate: testSSR ? 'ssr' : 'dom' },
-      }),
+      solidPlugin(),
     ],
     test: {
       watch: false,

@@ -16,7 +16,6 @@
     "jsx": "preserve",
     "jsxImportSource": "@solidjs/web",
     "types": [],
-    "baseUrl": "."
   },
   "exclude": ["node_modules", "dist", "./dev"]
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isServer, renderToString } from 'solid-js/web'
+import { isServer, renderToString } from '@solidjs/web'
 import { Hello, createHello } from '../src'
 
 describe('environment', () => {

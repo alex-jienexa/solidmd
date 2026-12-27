@@ -1,17 +1,17 @@
 {
   "name": "solidmd",
   "version": "0.0.0",
-  "description": "{{desc_of_lib}}",
+  "description": "A SolidJS library that allows to manage MD content with JSX components in it (aka MDX content)",
   "license": "MIT",
-  "author": "{{me}}",
+  "author": "alex-jienexa",
   "contributors": [],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/{{me}}/{{name_of_lib}}.git"
+    "url": "git+https://github.com/alex-jienexa/solidjs.git"
   },
-  "homepage": "https://github.com/{{me}}/{{name_of_lib}}#readme",
+  "homepage": "https://github.com/alex-jienexa/solidjs#readme",
   "bugs": {
-    "url": "https://github.com/{{me}}/{{name_of_lib}}/issues"
+    "url": "https://github.com/alex-jienexa/solidjs/issues"
   },
   "files": [
     "dist"
@@ -54,7 +54,8 @@
     "update-deps": "pnpm up -Li"
   },
   "peerDependencies": {
-    "solid-js": "^1.6.0"
+    "solid-js": "^2.0.0",
+    "@solidjs/web": "^2.0.0"
   },
   "devDependencies": {
     "@solidjs/vite-plugin": "^3.0.1",
@@ -69,22 +70,20 @@
     "eslint-plugin-no-only-tests": "^3.1.0",
     "jsdom": "^24.0.0",
     "prettier": "3.0.0",
-    "solid-js": "^2",
+    "solid-js": "^2.0.0",
     "tsup": "^8.0.2",
     "tsup-preset-solid": "^2.2.0",
     "typescript": "^5.4.5",
     "vite": "^8.4.6",
-    "vitest": "^1.6.0"
+    "vite-plugin-solid": "^2.10.2",
+    "vitest": "^5.1.2"
   },
   "keywords": [
     "solid"
   ],
   "packageManager": "pnpm@9.1.1",
   "engines": {
-    "node": ">=18",
+    "node": ">=26",
     "pnpm": ">=9.0.0"
-  },
-  "dependencies": {
-    "@solidjs/web": "^2"
   }
 }

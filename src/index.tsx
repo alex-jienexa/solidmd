@@ -1,26 +1,15 @@
-import { Accessor, Component, createComputed, createSignal } from 'solid-js'
+export { parseDocument } from './parser/parse-document'
 
-export function createHello(): [Accessor<string>, (to: string) => void] {
-  const [hello, setHello] = createSignal('Hello World!')
+export type {
+  ParseResult,
+} from './parser/parse-document'
 
-  return [hello, (to: string) => setHello(`Hello ${to}!`)]
-}
+export type {
+  DiagnosticResult,
+  DiagnosticSeverity,
+} from './parser/diagnostics'
 
-export const Hello: Component<{ to?: string }> = props => {
-  const [hello, setHello] = createHello()
-
-  // Console calls will be removed in production if `dropConsole` is enabled
-
-  // eslint-disable-next-line no-console
-  console.log('Hello World!')
-
-  createComputed(() => {
-    if (typeof props.to === 'string') setHello(props.to)
-  })
-
-  return (
-    <>
-      <div>{hello()}</div>
-    </>
-  )
-}
+export type {
+  SolidMDDocument,
+  DocumentFormat,
+} from './types/document'

@@ -1,51 +1,69 @@
-import { createRoot, createSignal } from 'solid-js'
-import { isServer } from '@solidjs/web'
+import { parseDocument } from '../src/parser/parse-document'
 import { describe, expect, it } from 'vitest'
-import { Hello, createHello } from '../src'
 
-describe('environment', () => {
-  it('runs on client', () => {
-    expect(typeof window).toBe('object')
-    expect(isServer).toBe(false)
-  })
-})
+describe("parseDocument", () => {
+  it("parses Merkdown headings", () => {
+    const result = parseDocument("# Markdown H1 heading")
 
-describe('createHello', () => {
-  it('Returns a Hello World signal', () =>
-    createRoot(dispose => {
-      const [hello] = createHello()
-      expect(hello()).toBe('Hello World!')
-      dispose()
-    }))
-
-  it('Changes the hello target', () =>
-    createRoot(dispose => {
-      const [hello, setHello] = createHello()
-      setHello('Solid')
-      expect(hello()).toBe('Hello Solid!')
-      dispose()
-    }))
-})
-
-describe('Hello', () => {
-  it('renders a hello component', () => {
-    createRoot(() => {
-      const container = (<Hello />) as HTMLDivElement
-      expect(container.outerHTML).toBe('<div>Hello World!</div>')
-    })
+    expect(result.diagnostics).toHaveLength(0)
+    expect(result.ast?.children[0]?.type).toBe("heading")
   })
 
-  it('changes the hello target', () =>
-    createRoot(dispose => {
-      const [to, setTo] = createSignal('Solid')
-      const container = (<Hello to={to()} />) as HTMLDivElement
-      expect(container.outerHTML).toBe('<div>Hello Solid!</div>')
-      setTo('Tests')
+  it("parses paragraphs", () => {
+    const result = parseDocument("Hello, world!")
 
-      // rendering is async
-      queueMicrotask(() => {
-        expect(container.outerHTML).toBe('<div>Hello Tests!</div>')
-        dispose()
-      })
-    }))
+    expect(result.diagnostics).toHaveLength(0)
+    expect(result.ast?.children[0]?.type).toBe("paragraph")
+  })
+
+  it("parses GFM tables", () => {
+    const table = [
+      "| Name | Value |",
+      "| --- | --- |",
+      "| Test | 123 |",
+      "| Something | 4452 |",
+    ].join('\n')
+    const result = parseDocument(table)
+
+    expect(result.diagnostics).toHaveLength(0)
+    expect(result.ast?.children[0]?.type).toBe("table")
+  })
+
+  it("parses JSX components with text inside", () => {
+    const result = parseDocument(
+      "<Alert type='warning'>Test case</Alert>"
+    )
+    // Особенный случай - элемент сначала парсится как параграф, а только потом
+    // встречается mdxJsxTextElement, то есть он не отличается от inline JSX
+
+    expect(result.diagnostics).toHaveLength(0)
+    const paragraph = result.ast?.children[0]
+    expect(paragraph?.type).toBe("paragraph")
+    if (paragraph?.type === "paragraph" && paragraph.children.length > 0) {
+      expect(paragraph.children[0]?.type).toBe("mdxJsxTextElement")
+    }
+  })
+
+  it("parses JSX components", () => {
+    const result = parseDocument(
+      "<Alert type='warning' />"
+    )
+
+     expect(result.diagnostics).toHaveLength(0)
+     expect(result.ast?.children[0]?.type).toBe("mdxJsxFlowElement")
+  })
+
+  it("parses inline JSX", () => {
+    const restult = parseDocument(
+      "This is <Alert type='warning'>Test case</Alert> text."
+    )
+
+    expect(restult.diagnostics).toHaveLength(0)
+    const paragraph = restult.ast?.children[0]
+    expect(paragraph?.type).toBe("paragraph")
+    if (paragraph?.type === "paragraph" && paragraph.children.length > 0) {
+      // paragraph.children[0] = "This is"
+      expect(paragraph.children[1]?.type).toBe("mdxJsxTextElement")
+    }
+  })
 })

@@ -2,14 +2,8 @@
 
 export { parseDocument } from './parse-document'
 
-export type {
-  SolidMDDocument,
-} from './document'
+export type { SolidMDDocument } from './document'
 
-export type {
-  ParseResult,
-} from "./types"
+export type { ParseResult } from './types'
 
-export type {
-  DiagnosticSeverity,
-} from './diagnostics'
+export type { DiagnosticSeverity } from './diagnostics'

@@ -1,15 +1,12 @@
-import {unified} from 'unified'
-import remarkParse from 'remark-parse'  // Парсинг MD
-import remarkMdx from 'remark-mdx'      // Парсинг MDX
-import remarkGfm from 'remark-gfm'      // Парсинг таблиц, сносок, подчёркивания, ссылки
+import { unified } from 'unified'
+import remarkParse from 'remark-parse' // Парсинг MD
+import remarkMdx from 'remark-mdx' // Парсинг MDX
+import remarkGfm from 'remark-gfm' // Парсинг таблиц, сносок, подчёркивания, ссылки
 
-import { DiagnosticResult } from "./diagnostics"
+import { DiagnosticResult } from './diagnostics'
 import { ParseResult } from './types'
 
-const processor = unified()
-  .use(remarkParse)
-  .use(remarkGfm)
-  .use(remarkMdx) // SECURITY: MDX умеет парсить JSX код - важно сделать так, чтобы приложение не исполняло его
+const processor = unified().use(remarkParse).use(remarkGfm).use(remarkMdx) // SECURITY: MDX умеет парсить JSX код - важно сделать так, чтобы приложение не исполняло его
 
 export function parseDocument(source: string): ParseResult {
   try {
@@ -22,7 +19,7 @@ export function parseDocument(source: string): ParseResult {
     const diagnostic = createDiagnostic(error)
     return {
       ast: null,
-      diagnostics: [diagnostic]
+      diagnostics: [diagnostic],
     }
   }
 }
@@ -55,20 +52,24 @@ export function createDiagnostic(error: unknown): DiagnosticResult {
     message: parsedError.message,
     type: 'error',
     ruleId: parsedError.ruleId,
-    position: start?.line && start.column  // Если есть line и column...
-      ? {
-          start: {                          // ...пишем их
-            line: start.line,
-            column: start.column,
-          },
-      ...(end?.line && end.column          // Также если есть end...
+    position:
+      start?.line && start.column // Если есть line и column...
         ? {
-          end: {                            // ...то и их пишем
-            line: end.line,
-            column: end.column,
+            start: {
+              // ...пишем их
+              line: start.line,
+              column: start.column,
+            },
+            ...(end?.line && end.column // Также если есть end...
+              ? {
+                  end: {
+                    // ...то и их пишем
+                    line: end.line,
+                    column: end.column,
+                  },
+                }
+              : {}), // Иначе если end нет, то пишем пустой объект
           }
-        } : {}                              // Иначе если end нет, то пишем пустой объект
-      )
-    } : undefined,                          // Иначе если start нет, то вместо всего объекта position пишем undefined
+        : undefined, // Иначе если start нет, то вместо всего объекта position пишем undefined
   }
 }

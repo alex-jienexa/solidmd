@@ -17,11 +17,11 @@ export default defineConfig(({ mode }) => {
       transformMode: { web: [/\.[jt]sx$/] },
       ...(testSSR
         ? {
-            include: ['test/server.test.{ts,tsx}'],
+            include: ['test/**/server.test.{ts,tsx}'],
           }
         : {
-            include: ['test/*.test.{ts,tsx}'],
-            exclude: ['test/server.test.{ts,tsx}'],
+            include: ['test/**/*.test.{ts,tsx}'],
+            exclude: ['test/**/server.test.{ts,tsx}'],
           }),
     },
     resolve: {

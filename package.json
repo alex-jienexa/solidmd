@@ -1,17 +1,17 @@
 {
   "name": "solidmd",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "A SolidJS library that allows to manage MD content with JSX components in it (aka MDX content)",
   "license": "MIT",
   "author": "alex-jienexa",
   "contributors": [],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/alex-jienexa/solidjs.git"
+    "url": "git+https://github.com/alex-jienexa/solidmd.git"
   },
-  "homepage": "https://github.com/alex-jienexa/solidjs#readme",
+  "homepage": "https://github.com/alex-jienexa/solidmd#readme",
   "bugs": {
-    "url": "https://github.com/alex-jienexa/solidjs/issues"
+    "url": "https://github.com/alex-jienexa/solidmd/issues"
   },
   "files": [
     "dist"

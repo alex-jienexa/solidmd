@@ -1,4 +1,4 @@
-import { parseDocument } from '../src/parser/parse-document'
+import { parseDocument } from "../../../src/core/parser"
 import { describe, expect, it } from 'vitest'
 
 describe("parseDocument", () => {

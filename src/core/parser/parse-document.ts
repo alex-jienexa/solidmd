@@ -3,13 +3,8 @@ import remarkParse from 'remark-parse'  // Парсинг MD
 import remarkMdx from 'remark-mdx'      // Парсинг MDX
 import remarkGfm from 'remark-gfm'      // Парсинг таблиц, сносок, подчёркивания, ссылки
 
-import type { Root } from "mdast"
 import { DiagnosticResult } from "./diagnostics"
-
-export interface ParseResult {
-  ast: Root | null
-  diagnostics: DiagnosticResult[]
-}
+import { ParseResult } from './types'
 
 const processor = unified()
   .use(remarkParse)
@@ -18,7 +13,7 @@ const processor = unified()
 
 export function parseDocument(source: string): ParseResult {
   try {
-    const ast = processor.parse(source) as Root
+    const ast = processor.parse(source)
     return {
       ast,
       diagnostics: [],
@@ -60,13 +55,13 @@ export function createDiagnostic(error: unknown): DiagnosticResult {
     message: parsedError.message,
     type: 'error',
     ruleId: parsedError.ruleId,
-    position: start?.line && start?.column  // Если есть line и column...
+    position: start?.line && start.column  // Если есть line и column...
       ? {
           start: {                          // ...пишем их
             line: start.line,
             column: start.column,
           },
-      ...(end?.line && end?.column          // Также если есть end...
+      ...(end?.line && end.column          // Также если есть end...
         ? {
           end: {                            // ...то и их пишем
             line: end.line,

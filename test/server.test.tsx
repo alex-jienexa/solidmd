@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseDocument } from '../src/parser/parse-document'
+import { parseDocument } from '../src/core/parser'
 
 describe('parseDocument on server', () => {
   it('parses Markdown without browser APIs', () => {

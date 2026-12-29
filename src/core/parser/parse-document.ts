@@ -45,6 +45,13 @@ export function createDiagnostic(error: unknown): DiagnosticResult {
       }
     }
   }
+
+  // console.dir(parsedError, { depth: null })
+
+  // BUG: в структуре parsedError неправильно описана структура
+  // поиска сообщений об ошибке и позиции ошибки, нужно обрабатывать
+  // строку `reason` на позицию
+
   const start = parsedError.position?.start
   const end = parsedError.position?.end
 

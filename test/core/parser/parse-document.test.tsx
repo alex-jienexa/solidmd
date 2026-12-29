@@ -2,7 +2,7 @@ import { parseDocument } from "../../../src"
 import { describe, expect, it } from 'vitest'
 
 describe("parseDocument", () => {
-  it("parses Merkdown headings", () => {
+  it("parses Markdown headings", () => {
     const result = parseDocument("# Markdown H1 heading")
 
     expect(result.diagnostics).toHaveLength(0)
@@ -54,16 +54,46 @@ describe("parseDocument", () => {
   })
 
   it("parses inline JSX", () => {
-    const restult = parseDocument(
+    const result = parseDocument(
       "This is <Alert type='warning'>Test case</Alert> text."
     )
 
-    expect(restult.diagnostics).toHaveLength(0)
-    const paragraph = restult.ast?.children[0]
+    expect(result.diagnostics).toHaveLength(0)
+    const paragraph = result.ast?.children[0]
     expect(paragraph?.type).toBe("paragraph")
     if (paragraph?.type === "paragraph" && paragraph.children.length > 0) {
       // paragraph.children[0] = "This is"
       expect(paragraph.children[1]?.type).toBe("mdxJsxTextElement")
+    }
+  })
+
+  it("finds incorrent MDX", () => {
+    const result = parseDocument(
+      "<Alert type='warning'>"
+    )
+
+    expect(result.ast).toBeNull()
+    expect(result.diagnostics.length).toBeGreaterThan(0)
+  })
+
+  // TODO: it("finds error position", () => {
+
+  it("parses nested JSX", () => {
+    const nested = [
+      "<Component name='nested'>",
+      "<Alert type='warn'>",
+      "nested test",
+      "</Alert>",
+      "</Component>",
+    ].join('\n')
+    const result = parseDocument(nested)
+
+    expect(result.diagnostics).toHaveLength(0)
+
+    const component = result.ast?.children[0]
+    expect(component?.type).toBe("mdxJsxFlowElement")
+     if (component?.type === "mdxJsxFlowElement" && component.children.length > 0) {
+      expect(component.children[0]?.type).toBe("mdxJsxFlowElement")
     }
   })
 })

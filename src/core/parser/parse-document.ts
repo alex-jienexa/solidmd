@@ -52,11 +52,9 @@ export function createDiagnostic(error: unknown): DiagnosticResult {
   // Костыль-решение: регулярное выражение.
 
   let objectPosition
-  const range = parsedError.message.match(
-    /\((\d+):(\d+)-(\d+):(\d+)\)/,
-  )
+  const range = parsedError.message.match(/\((\d+):(\d+)-(\d+):(\d+)\)/)
   if (range) {
-    objectPosition =  {
+    objectPosition = {
       start: {
         line: Number(range[1]),
         column: Number(range[2]),

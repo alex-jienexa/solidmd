@@ -76,7 +76,16 @@ describe("parseDocument", () => {
     expect(result.diagnostics.length).toBeGreaterThan(0)
   })
 
-  // TODO: it("finds error position", () => {
+  it("finds error position", () => {
+    const result = parseDocument(
+      "<Alert type='warning'>"
+    )
+
+    // Тот же вариант, что в прошлом тесте, так что
+    // на наличие ошибок не проверяем
+    expect(result.diagnostics[0]?.position?.start).toStrictEqual({ line: 1, column: 1 })
+    expect(result.diagnostics[0]?.position?.end).toStrictEqual({ line: 1, column: 23 })
+  })
 
   it("parses nested JSX", () => {
     const nested = [

@@ -46,37 +46,32 @@ export function createDiagnostic(error: unknown): DiagnosticResult {
     }
   }
 
-  // console.dir(parsedError, { depth: null })
+  // В структуре parsedError неправильно описана структура
+  // позиции ошибки, нужно обрабатывать строку
+  // сообщения на позицию (см. объекты `error` и `parsedError`)
+  // Костыль-решение: регулярное выражение.
 
-  // BUG: в структуре parsedError неправильно описана структура
-  // поиска сообщений об ошибке и позиции ошибки, нужно обрабатывать
-  // строку `reason` на позицию
-
-  const start = parsedError.position?.start
-  const end = parsedError.position?.end
+  let objectPosition
+  const range = parsedError.message.match(
+    /\((\d+):(\d+)-(\d+):(\d+)\)/,
+  )
+  if (range) {
+    objectPosition =  {
+      start: {
+        line: Number(range[1]),
+        column: Number(range[2]),
+      },
+      end: {
+        line: Number(range[3]),
+        column: Number(range[4]),
+      },
+    }
+  }
 
   return {
     message: parsedError.message,
     type: 'error',
     ruleId: parsedError.ruleId,
-    position:
-      start?.line && start.column // Если есть line и column...
-        ? {
-            start: {
-              // ...пишем их
-              line: start.line,
-              column: start.column,
-            },
-            ...(end?.line && end.column // Также если есть end...
-              ? {
-                  end: {
-                    // ...то и их пишем
-                    line: end.line,
-                    column: end.column,
-                  },
-                }
-              : {}), // Иначе если end нет, то пишем пустой объект
-          }
-        : undefined, // Иначе если start нет, то вместо всего объекта position пишем undefined
+    position: objectPosition,
   }
 }
